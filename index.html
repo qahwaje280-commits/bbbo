@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك الأسئلة الإلكتروني الكامل - الوحدة الأولى: العصر الجاهلي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --border: #e0e0e0;
+            --shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 5px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--warning));
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 15px;
+        }
+        
+        .header-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .info-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--secondary);
+        }
+        
+        .stats-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-container {
+            margin-bottom: 25px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #eee;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+            border-radius: 6px;
+        }
+        
+        .stats-numbers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 15px 10px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        .controls-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--accent);
+        }
+        
+        .lesson-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .lesson-btn {
+            padding: 12px 25px;
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .lesson-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .lesson-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+            min-width: 150px;
+        }
+        
+        .reset-btn {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+        }
+        
+        .print-btn {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .print-btn:hover {
+            background-color: #229954;
+            transform: translateY(-3px);
+        }
+        
+        .questions-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+        
+        .lesson-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .lesson-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .lesson-title {
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .lesson-description {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.7;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+        }
+        
+        .questions-grid {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .question-card.essay {
+            border-left-color: var(--warning);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 8px rgba(52, 152, 219, 0.3);
+        }
+        
+        .question-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #f0f7ff;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--secondary);
+            border: 1px solid #d6eaff;
+        }
+        
+        .question-type.essay {
+            background: #fff8e6;
+            color: var(--warning);
+            border-color: #ffeaa7;
+        }
+        
+        .question-text {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.7;
+        }
+        
+        .options-container {
+            margin-bottom: 20px;
+        }
+        
+        .option {
+            padding: 15px;
+            margin-bottom: 12px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            position: relative;
+            padding-right: 50px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background-color: #e8f4fc;
+            transform: translateX(-5px);
+        }
+        
+        .option.selected {
+            border-color: var(--secondary);
+            background-color: #e1f0fa;
+        }
+        
+        .option.correct {
+            border-color: var(--success);
+            background-color: #d4efdf;
+        }
+        
+        .option.incorrect {
+            border-color: var(--accent);
+            background-color: #fadbd8;
+        }
+        
+        .option-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-left: 15px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .option-text {
+            flex-grow: 1;
+        }
+        
+        .result-indicator {
+            position: absolute;
+            right: 15px;
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .option.correct .result-indicator,
+        .option.incorrect .result-indicator {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .correct .result-indicator {
+            color: var(--success);
+        }
+        
+        .incorrect .result-indicator {
+            color: var(--accent);
+        }
+        
+        .show-answer-btn {
+            background: linear-gradient(135deg, var(--warning), #e67e22);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .show-answer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .answer-container {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-right: 4px solid var(--success);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .answer-container.show {
+            display: block;
+        }
+        
+        .answer-title {
+            color: var(--success);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .answer-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #444;
+        }
+        
+        .score-display {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            border: 2px dashed var(--secondary);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .dashboard {
+                gap: 15px;
+            }
+            
+            .stats-numbers {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .action-btn {
+                min-width: 100%;
+            }
+            
+            .lesson-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .question-card {
+                padding: 20px;
+            }
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .lesson-progress {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-graduation-cap"></i> بنك الأسئلة الإلكتروني الكامل</h1>
+            <div class="subtitle">الوحدة الأولى: العصر الجاهلي - جميع الدروس مع نظام التصحيح الفوري</div>
+            <div class="header-info">
+                <div class="info-item"><i class="fas fa-book"></i> 4 دروس كاملة</div>
+                <div class="info-item"><i class="fas fa-question-circle"></i> 78 سؤالاً</div>
+                <div class="info-item"><i class="fas fa-chart-line"></i> تتبع التقدم</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="dashboard">
+            <div class="stats-card">
+                <h3><i class="fas fa-chart-bar"></i> إحصائيات الأداء</h3>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>التقدم العام</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                <div class="stats-numbers">
+                    <div class="stat-box">
+                        <div class="stat-value" id="totalScore">0</div>
+                        <div class="stat-label">إجمالي النقاط</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="totalAnswered">0</div>
+                        <div class="stat-label">الأسئلة المجابة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="totalAccuracy">0%</div>
+                        <div class="stat-label">الدقة الإجمالية</div>
+                    </div>
+                </div>
+                <div class="lesson-progress">
+                    <span id="currentLessonName">الدرس الأول</span> | <span id="currentLessonProgress">0%</span>
+                </div>
+            </div>
+            
+            <div class="controls-card">
+                <h3><i class="fas fa-sliders-h"></i> أدوات التحكم</h3>
+                <div class="lesson-selector">
+                    <button class="lesson-btn active" data-lesson="lesson1">
+                        <i class="fas fa-book"></i> الدرس الأول
+                    </button>
+                    <button class="lesson-btn" data-lesson="lesson2">
+                        <i class="fas fa-book"></i> الدرس الثاني
+                    </button>
+                    <button class="lesson-btn" data-lesson="lesson3">
+                        <i class="fas fa-book"></i> الدرس الثالث
+                    </button>
+                    <button class="lesson-btn" data-lesson="lesson4">
+                        <i class="fas fa-book"></i> الدرس الرابع
+                    </button>
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn reset-btn" id="resetAllBtn">
+                        <i class="fas fa-redo"></i> إعادة الكل
+                    </button>
+                    <button class="action-btn reset-btn" id="resetLessonBtn">
+                        <i class="fas fa-sync"></i> إعادة الدرس
+                    </button>
+                    <button class="action-btn print-btn" id="printBtn">
+                        <i class="fas fa-print"></i> طباعة النتائج
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="questions-container">
+            <!-- الدرس الأول: علاقة الشعر الجاهلي بالحياة -->
+            <div id="lesson1" class="lesson-section active">
+                <h2 class="lesson-title"><i class="fas fa-book-open"></i> الدرس الأول: علاقة الشعر الجاهلي بالحياة</h2>
+                <p class="lesson-description">هذا الدرس يتناول علاقة الشعر الجاهلي بحياة العرب في العصر الجاهلي، وملامح الحياة الاجتماعية والسياسية التي عكسها الشعر.</p>
+                
+                <div class="questions-grid" id="lesson1Questions">
+                    <!-- سيتم إضافة الأسئلة عبر JavaScript -->
+                </div>
+                
+                <div class="score-display">
+                    <span id="lesson1Score">درجتك في هذا الدرس: <span id="lesson1ScoreValue">0</span> نقطة</span>
+                </div>
+            </div>
+            
+            <!-- الدرس الثاني: أغراض الشعر الجاهلي -->
+            <div id="lesson2" class="lesson-section">
+                <h2 class="lesson-title"><i class="fas fa-book-open"></i> الدرس الثاني: أغراض الشعر الجاهلي</h2>
+                <p class="lesson-description">يتناول هذا الدرس الأغراض الشعرية الرئيسية في الشعر الجاهلي مثل الغزل، الفخر، الرثاء، المدح، الوصف، وخصائص كل غرض.</p>
+                
+                <div class="questions-grid" id="lesson2Questions">
+                    <!-- سيتم إضافة الأسئلة عبر JavaScript -->
+                </div>
+                
+                <div class="score-display">
+                    <span id="lesson2Score">درجتك في هذا الدرس: <span id="lesson2ScoreValue">0</span> نقطة</span>
+                </div>
+            </div>
+            
+            <!-- الدرس الثالث: خصائص الشعر الجاهلي -->
+            <div id="lesson3" class="lesson-section">
+                <h2 class="lesson-title"><i class="fas fa-book-open"></i> الدرس الثالث: خصائص الشعر الجاهلي</h2>
+                <p class="lesson-description">يتناول هذا الدرس الخصائص الفنية والموضوعية للشعر الجاهلي، بما في ذلك السمات المعنوية واللفظية، وخصائص البناء الشعري.</p>
+                
+                <div class="questions-grid" id="lesson3Questions">
+                    <!-- سيتم إضافة الأسئلة عبر JavaScript -->
+                </div>
+                
+                <div class="score-display">
+                    <span id="lesson3Score">درجتك في هذا الدرس: <span id="lesson3ScoreValue">0</span> نقطة</span>
+                </div>
+            </div>
+            
+            <!-- الدرس الرابع: المعلقات في الشعر الجاهلي -->
+            <div id="lesson4" class="lesson-section">
+                <h2 class="lesson-title"><i class="fas fa-book-open"></i> الدرس الرابع: المعلقات في الشعر الجاهلي</h2>
+                <p class="lesson-description">يتناول هذا الدرس المعلقات الشعرية، أسباب تسميتها، عددها، شعرائها، ومطالع أشهر المعلقات، وأهميتها في الشعر الجاهلي.</p>
+                
+                <div class="questions-grid" id="lesson4Questions">
+                    <!-- سيتم إضافة الأسئلة عبر JavaScript -->
+                </div>
+                
+                <div class="score-display">
+                    <span id="lesson4Score">درجتك في هذا الدرس: <span id="lesson4ScoreValue">0</span> نقطة</span>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>بنك الأسئلة الإلكتروني الكامل - الوحدة الأولى: العصر الجاهلي</p>
+            <p>© 2023 جميع الحقوق محفوظة - نظام تدريبي تعليمي متكامل</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">تم تحديث تقدمك!</span>
+    </div>
+
+    <script>
+        // بيانات جميع دروس الوحدة الأولى
+        const lessonsData = {
+            lesson1: {
+                id: 1,
+                name: "الدرس الأول: علاقة الشعر الجاهلي بالحياة",
+                questions: [
+                    {
+                        id: 1,
+                        type: "multiple",
+                        question: "كيف حدد الدارسون بداية العصر الجاهلي وزمنه؟",
+                        options: [
+                            { text: "ألف سنة قبل الإسلام", correct: false },
+                            { text: "قرنين ونصف إلى قرنين قبل الإسلام", correct: true },
+                            { text: "خمسين سنة قبل الإسلام", correct: false }
+                        ],
+                        answer: "قرنين ونصف إلى قرنين قبل الإسلام. اتّفق العديد من الدارسين على تحديد العصر الجاهلي بأنه الحقبة التي تقع في حدود قرن ونصف قرن إلى قرنين قبل البعثة النبوية."
+                    },
+                    {
+                        id: 2,
+                        type: "multiple",
+                        question: "لماذا عدّ العصر الجاهلي مرحلة مهمّة في تاريخ اللغة العربية؟",
+                        options: [
+                            { text: "لأنه العصر الذي تكاملت فيه خصائص اللغة العربية، وما وصلنا من أشعاره", correct: true },
+                            { text: "لأنه العصر الذي ظهرت فيه الكتابة العربية لأول مرة", correct: false },
+                            { text: "لأنه العصر الذي انتشرت فيه اللغة العربية خارج الجزيرة العربية", correct: false }
+                        ],
+                        answer: "لأنه العصر الذي تكاملت فيه خصائص اللغة العربية، وما وصلنا من أشعاره. فقد تشكلت اللغة العربية الفصحى في هذا العصر ووصلتنا نماذج شعرية راقية تدل على نضج اللغة."
+                    },
+                    {
+                        id: 3,
+                        type: "multiple",
+                        question: "ما المقصود بكلمة 'الجاهلية'؟",
+                        options: [
+                            { text: "الجهل ضد العلم", correct: false },
+                            { text: "السفه والطيش", correct: true },
+                            { text: "الكسل والتأخر", correct: false }
+                        ],
+                        answer: "ليست مشتقة من الجهل بمعنى ضد العلم، وإنما مشتقة من الجهل بمعنى السفه والطيش. كانت تطلق على الفترة التي سبقت الإسلام لوصف حالة المجتمع العربي الذي كان يعيش في ضلالة وعدم اهتداء إلى الحق."
+                    },
+                    {
+                        id: 4,
+                        type: "multiple",
+                        question: "العامل الأكثر تأثيرًا في تشكيل الحياة الاجتماعية للقبائل العربية في العصر الجاهلي هو:",
+                        options: [
+                            { text: "البيئة والظروف الطبيعية التي أحاطت بالمجتمع القبلي قبل الإسلام", correct: true },
+                            { text: "كثرة الحروب والنزاعات بين القبائل", correct: false },
+                            { text: "السياسات القبلية غير المنظمة التي اتبعها الزعماء", correct: false },
+                            { text: "محدودية النشاط التجاري وتنوعه بين القبائل", correct: false }
+                        ],
+                        answer: "البيئة والظروف الطبيعية التي أحاطت بالمجتمع القبلي قبل الإسلام. كانت البيئة الصحراوية القاسية هي العامل الأساسي في تشكيل نمط الحياة والعلاقات الاجتماعية."
+                    },
+                    {
+                        id: 5,
+                        type: "multiple",
+                        question: "الوسيلة التي عبرت عن تأثير البيئة والظروف في الحياة الاجتماعية للإنسان الجاهلي هي:",
+                        options: [
+                            { text: "التجارة بين القبائل", correct: false },
+                            { text: "الشعر الجاهلي", correct: true },
+                            { text: "الحروب القبلية", correct: false }
+                        ],
+                        answer: "الشعر الجاهلي. كان الشعر مرآة تلك الحياة، إذ رفع الشعر لواء الإعلام والوصف والتوثيق لحياة الإنسان الجاهلي وعكس تأثير البيئة على حياته."
+                    },
+                    {
+                        id: 6,
+                        type: "multiple",
+                        question: "مظهر من مظاهر غياب الحكومة المركزية في العصر الجاهلي هو:",
+                        options: [
+                            { text: "الانتماء إلى القبيلة وغياب الدولة الموحدة", correct: true },
+                            { text: "سيادة القانون وتوحيد القبائل", correct: false },
+                            { text: "ظهور دولة قوية تجمع العرب جميعًا", correct: false },
+                            { text: "انتشار النظام والعدالة في جميع أنحاء الجزيرة العربية", correct: false }
+                        ],
+                        answer: "الانتماء إلى القبيلة وغياب الدولة الموحدة. كان الانتماء للقبيلة هو الأساس، ولم تكن هناك دولة مركزية تجمع العرب تحت رايتها."
+                    },
+                    {
+                        id: 7,
+                        type: "multiple",
+                        question: "ما الذي يميز الجزء الاستهلالي من القصيدة الجاهلية؟",
+                        options: [
+                            { text: "وصف المكان والطبيعة القاسية والارتحال", correct: true },
+                            { text: "مدح الحكام والملوك", correct: false },
+                            { text: "سرد الأحداث التاريخية", correct: false },
+                            { text: "الدعوة إلى الوحدة العربية", correct: false }
+                        ],
+                        answer: "وصف المكان والطبيعة القاسية والارتحال. كان الشعراء يبدؤون قصائدهم عادة بالوقوف على الأطلال وبكاء الديار ووصف الرحلات في الصحراء."
+                    },
+                    {
+                        id: 8,
+                        type: "multiple",
+                        question: "أي من هذه يعتبر من أبرز المظاهر الاجتماعية التي جسدها الشعر الجاهلي للعرب في عصر الجاهلية؟",
+                        options: [
+                            { text: "صعوبة الحياة", correct: false },
+                            { text: "غياب الحكومة المركزية", correct: false },
+                            { text: "الارتحال الدائم", correct: false },
+                            { text: "جميع ما سبق", correct: true }
+                        ],
+                        answer: "جميع ما سبق. لقد جسد الشعر الجاهلي جميع هذه المظاهر الاجتماعية: صعوبة الحياة، غياب الحكومة المركزية، والارتحال الدائم."
+                    },
+                    {
+                        id: 9,
+                        type: "multiple",
+                        question: "اليوم الذي أطلق عليه لقب 'من أعظم أيام العرب' في العصر الجاهلي هو:",
+                        options: [
+                            { text: "حرب البسوس بين قبيلتي بكر وتغلب", correct: false },
+                            { text: "حرب داحس والغبراء بين عبس وذبيان", correct: false },
+                            { text: "يوم ذي قار بين العرب والفرس", correct: true },
+                            { text: "تأثر النشاط بين جفير وكليب", correct: false }
+                        ],
+                        answer: "يوم ذي قار بين العرب والفرس. يعتبر هذا اليوم من أعظم أيام العرب لأنه انتصر فيه العرب على الفرس."
+                    },
+                    {
+                        id: 10,
+                        type: "multiple",
+                        question: "أهم خصلة تفوق جميع الخصال في صفة المروءة التي اتصف بها العربي في العصر الجاهلي هي:",
+                        options: [
+                            { text: "الحلم", correct: false },
+                            { text: "الوفاء", correct: false },
+                            { text: "حماية الجار", correct: false },
+                            { text: "الكرم", correct: true }
+                        ],
+                        answer: "الكرم. كانت خصلة الكرم تفوق جميع الخصال في صفة المروءة، حيث كانوا يوقدون النار ليلاً ليهتدي إليها الضيوف ويطعمونهم حتى لو كانوا من الأعداء."
+                    },
+                    {
+                        id: 11,
+                        type: "multiple",
+                        question: "الشخصان اللذان عرف عنهما أنهما مضرب المثل في الكرم هما:",
+                        options: [
+                            { text: "حاتم الطائي، تأبط شرًا", correct: false },
+                            { text: "حاتم الطائي، عروة بن الورد", correct: false },
+                            { text: "حاتم الطائي، عوّف بن الأحوص", correct: true },
+                            { text: "عوّف بن الأحوص، دريد بن الصمّة", correct: false }
+                        ],
+                        answer: "حاتم الطائي، عوّف بن الأحوص. اشتهر حاتم الطائي وعوّف بن الأحوص بالكرم والشهامة حتى صارا مضرب المثل في الكرم."
+                    },
+                    {
+                        id: 12,
+                        type: "multiple",
+                        question: "من خلال دراستك لدرس (علاقة الشعر الجاهلي بالحياة) الجملة الصحيحة فيما يأتي:",
+                        options: [
+                            { text: "خلو المجتمع الجاهلي من الآفات الاجتماعية مثل شرب الخمر وامتهان المرأة", correct: false },
+                            { text: "من العادات المنكرة في العصر الجاهلي وأد البنات", correct: true },
+                            { text: "من أهم ما وصلنا من شعر الصعاليك، لامية العرب لعروة بن الورد", correct: false },
+                            { text: "كان العرب في العصر الجاهلي متحدين تحت راية دولة واحدة", correct: false }
+                        ],
+                        answer: "من العادات المنكرة في العصر الجاهلي وأد البنات. كانت هذه من العادات الذميمة التي حرمها الإسلام."
+                    },
+                    {
+                        id: 13,
+                        type: "multiple",
+                        question: "جميع الشعراء كتبوا في شعر الصعاليك ما عدا:",
+                        options: [
+                            { text: "زهير بن أبي سلمى", correct: true },
+                            { text: "عروة بن الورد", correct: false },
+                            { text: "تأبط شرًا", correct: false },
+                            { text: "الشنفرى", correct: false }
+                        ],
+                        answer: "زهير بن أبي سلمى. لم ينظم زهير بن أبي سلمى في شعر الصعاليك، بينما عروة بن الورد وتأبط شرًا والشنفرى من أشهر شعراء الصعاليك."
+                    },
+                    {
+                        id: 14,
+                        type: "multiple",
+                        question: "الشاعر الذي اختار الصعلكة مبدأ لنبذ التفاوت الطبقي الظالم:",
+                        options: [
+                            { text: "زهير بن أبي سلمى", correct: false },
+                            { text: "عروة بن الورد", correct: true },
+                            { text: "تأبط شرًا", correct: false },
+                            { text: "الشنفرى", correct: false }
+                        ],
+                        answer: "عروة بن الورد. اختار عروة بن الورد الصعلكة مبدأ لنبذ التفاوت الطبقي الظالم في المجتمع الجاهلي."
+                    },
+                    {
+                        id: 15,
+                        type: "multiple",
+                        question: "صاحب قصيدة (لامية العرب):",
+                        options: [
+                            { text: "زهير بن أبي سلمى", correct: false },
+                            { text: "عروة بن الورد", correct: false },
+                            { text: "تأبط شرًا", correct: false },
+                            { text: "الشنفرى", correct: true }
+                        ],
+                        answer: "الشنفرى. صاحب قصيدة 'لامية العرب' هو الشنفرى، وهي من أشهر قصائد الصعاليك."
+                    },
+                    {
+                        id: 16,
+                        type: "multiple",
+                        question: "قال الشنفرى: ولي، دونكم، أهلون سيّد عمّلس. الموضوع الذي يظهره الشنفرى من البيت الشعري السابق هو:",
+                        options: [
+                            { text: "التعبير الصادق عن حياة العربي وأخلاقه في الجاهلية", correct: false },
+                            { text: "رسم صورة مضيئة للصعاليك تقوم على الفروسية لا اللصوصية", correct: false },
+                            { text: "رصد فيه تحوله عن الانتماء لقبيلته", correct: false },
+                            { text: "اتخاذه من حيوانات الصحراء قوماً بديلاً عن قومه", correct: true }
+                        ],
+                        answer: "اتخاذه من حيوانات الصحراء قوماً بديلاً عن قومه. في هذه القصيدة يتخذ الشنفرى من حيوانات الصحراء كالذئب والنمر والضبع قوماً بديلاً عن قومه الذين نبذوه."
+                    },
+                    {
+                        id: 17,
+                        type: "multiple",
+                        question: "المبدأ الذي كان سببا يتخذه الصعاليك لنهب الأغنياء كوسيلة لمساعدة الفقراء",
+                        options: [
+                            { text: "المطالبة بالعدالة الاجتماعية", correct: true },
+                            { text: "المطالبة بالعدالة السياسية", correct: false },
+                            { text: "المطالبة بالعدالة الثقافية", correct: false },
+                            { text: "المطالبة بالعدالة الدينية", correct: false }
+                        ],
+                        answer: "المطالبة بالعدالة الاجتماعية. كان الصعاليك ينطلقون من مبدأ المطالبة بالعدالة الاجتماعية فينهبون الأغنياء لمساعدة الفقراء."
+                    },
+                    {
+                        id: 18,
+                        type: "multiple",
+                        question: "الدلالة التي يشير إليها قول امرئ القيس: 'عوجًا على ظلل الديار لعلّنا نبكي الديار كما يبكي ابن جدَام'؟",
+                        options: [
+                            { text: "بكاء امرئ القيس على صديقه ابن جدام", correct: false },
+                            { text: "افتتاح امرئ القيس للمقدمة الطللية", correct: false },
+                            { text: "سبق امرئ القيس لابن جدام في بدء المقدمة الطللية", correct: false },
+                            { text: "سبق ابن جدام لامرئ القيس في بدء المقدمة الطللية", correct: true }
+                        ],
+                        answer: "سبق ابن جدام لامرئ القيس في بدء المقدمة الطللية. يشير هذا البيت إلى أن شاعراً قد سبق امرئ القيس في البدء بتلك المقدمة وهو ابن جدام."
+                    },
+                    {
+                        id: 19,
+                        type: "multiple",
+                        question: "مم تتألف القبيلة في العصر الجاهلي؟",
+                        options: [
+                            { text: "ثلاث طبقات: أبناء القبيلة، العبيد، الموالي", correct: true },
+                            { text: "طبقتين فقط: الأحرار والعبيد", correct: false },
+                            { text: "أربع طبقات: الشرفاء، العامة، العبيد، الموالي", correct: false },
+                            { text: "كانت طبقة واحدة متساوية", correct: false }
+                        ],
+                        answer: "ثلاث طبقات: أبناء القبيلة، العبيد، الموالي. كانت القبيلة تتألف من ثلاث طبقات رئيسية في العصر الجاهلي."
+                    },
+                    {
+                        id: 20,
+                        type: "multiple",
+                        question: "(علل) سبب ظهور الصعاليك",
+                        options: [
+                            { text: "بسبب الترف والغنى الشديد", correct: false },
+                            { text: "بسبب النظام الطبقي الظالم وطردهم من قبائلهم", correct: true },
+                            { text: "بسبب الرغبة في التجارة والكسب", correct: false },
+                            { text: "بسبب انتشار الدين الجديد", correct: false }
+                        ],
+                        answer: "بسبب النظام الطبقي الظالم وطردهم من قبائلهم. ظهر الصعاليك بسبب التفاوت الطبقي الظالم الذي دفع طائفة من العبيد أو الفقراء إلى الصعلكة."
+                    },
+                    {
+                        id: 21,
+                        type: "essay",
+                        question: "اذكر أهم ملامح الحياة الجاهلية التي كشفها لنا الشعر الجاهلي.",
+                        answer: "أهم ملامح الحياة الجاهلية التي كشفها الشعر الجاهلي:<br><br>1) <strong>النظام القبلي:</strong> حيث كان الولاء للقبيلة هو الأساس.<br>2) <strong>غياب الحكومة المركزية:</strong> لم يكن هناك دولة موحدة تجمع العرب.<br>3) <strong>التفاوت الطبقي:</strong> وجود فوارق طبقية بين أبناء القبيلة والعبيد والموالي.<br>4) <strong>الارتحال الدائم:</strong> بسبب صعوبة الحياة وقساوة الطبيعة.<br>5) <strong>الإعلاء من مكارم الأخلاق:</strong> كالكرم والشجاعة والوفاء.<br>6) <strong>كثرة الحروب والمنازعات:</strong> بين القبائل لأسباب مختلفة.<br>7) <strong>تأثير البيئة الصحراوية:</strong> على نمط الحياة والتفكير."
+                    },
+                    {
+                        id: 22,
+                        type: "essay",
+                        question: "انكر مظاهر غياب الحكومة المركزية في العصر الجاهلي.",
+                        answer: "مظاهر غياب الحكومة المركزية في العصر الجاهلي:<br><br>1) <strong>عدم اتخاذ العرب تحت راية دولة واحدة:</strong> كان الانتماء للقبيلة فقط.<br>2) <strong>القبيلة هي صاحبة القرار:</strong> في جميع مسائل الناس والنزاعات.<br>3) <strong>ظهور ممالك صغيرة:</strong> في بعض المناطق لكنها لم تكن قادرة على جمع العرب جميعاً.<br>4) <strong>سيادة قانون القبيلة:</strong> كل قبيلة لها نظامها الخاص.<br>5) <strong>عدم وجود سلطة قضائية مركزية:</strong> كانت القبائل تحل نزاعاتها بنفسها.<br>6) <strong>غياب الجيش النظامي الموحد:</strong> كل قبيلة لها فرسانها ومقاتلوها."
+                    },
+                    {
+                        id: 23,
+                        type: "essay",
+                        question: "(علل) لماذا كانت الحروب كثيرة في العصر الجاهلي؟",
+                        answer: "كانت الحروب كثيرة في العصر الجاهلي للأسباب التالية:<br><br>1) <strong>غياب السلطة المركزية:</strong> التي تفرض النظام وتنظم العلاقات بين القبائل.<br>2) <strong>المنافسة على الموارد الشحيحة:</strong> مثل الماء والمراعي.<br>3) <strong>الثأر:</strong> الذي كان يتحول إلى حروب طويلة الأمد بين القبائل.<br>4) <strong>الفروسية والرغبة في إثبات الشجاعة والبأس:</strong> مما كان يحفز على خوض المعارك.<br>5) <strong>الدفاع عن القبيلة وشرفها:</strong> أمام أي اعتداء أو إهانة.<br>6) <strong>الرغبة في السيطرة والتوسع:</strong> على حساب القبائل الأخرى.<br>7) <strong>الخلافات الداخلية:</strong> داخل القبيلة نفسها أحياناً."
+                    },
+                    {
+                        id: 24,
+                        type: "essay",
+                        question: "ما المقصود بالصعاليك؟ واذكر أهم شعراء الصعاليك.",
+                        answer: "<strong>الصعاليك:</strong> هم فئة من أبناء القبائل فقراء أو مشردون طردتهم قبائلهم، فيهيمون على وجوههم في الصحراء، ويتخذون النهب وقطع الطرق سبيلاً للعيش. وفي حالات كثيرة كانوا ينطلقون من مبدأ المطالبة بالعدالة الاجتماعية.<br><br><strong>أهم شعراء الصعاليك:</strong><br>1) <strong>تأبط شرًا:</strong> كان يضع سيفه تحت إبطه قبل الخروج في الغزوات.<br>2) <strong>الشنفرى:</strong> صاحب لامية العرب.<br>3) <strong>عروة بن الورد:</strong> اختار الصعلكة مبدأ لنبذ التفاوت الطبقي الظالم."
+                    },
+                    {
+                        id: 25,
+                        type: "essay",
+                        question: "ما هي أبرز مواضيع شعر الصعاليك؟",
+                        answer: "أبرز مواضيع شعر الصعاليك:<br><br>1) <strong>الفقر والجوع:</strong> يتناولون معاناتهم مع الفقر والحاجة في أشعارهم.<br>2) <strong>التمرد والثورة:</strong> لديهم رغبة شديدة في التمرد والثورة على الأغنياء الأشحاء.<br>3) <strong>الشجاعة والصبر:</strong> يمتازون بالشجاعة والصبر عند البأس وسرعة العدوان.<br>4) <strong>نبذ القبيلة:</strong> يرصدون تحولهم عن الانتماء لقبيلتهم.<br>5) <strong>البديل عن المجتمع:</strong> يتخذون من حيوانات الصحراء قوماً بديلاً عن قومهم.<br>6) <strong>الدعوة للعدالة:</strong> ينطلقون من مبدأ المطالبة بالعدالة الاجتماعية."
+                    }
+                ]
+            },
+            
+            lesson2: {
+                id: 2,
+                name: "الدرس الثاني: أغراض الشعر الجاهلي",
+                questions: [
+                    {
+                        id: 1,
+                        type: "multiple",
+                        question: "ما المقصود بالغزل في الشعر الجاهلي؟",
+                        options: [
+                            { text: "التغني بالمرأة والتعبير عن حبها", correct: true },
+                            { text: "وصف المعارك والحروب", correct: false },
+                            { text: "التعبير عن الحزن والبكاء على الميت", correct: false },
+                            { text: "مدح الأشخاص والقبائل", correct: false }
+                        ],
+                        answer: "الغزل هو التغني بالمرأة والتعبير عن حبها، وكان يعتبر من أهم أغراض الشعر الجاهلي حيث كان الشعراء يفتتحون به قصائدهم."
+                    },
+                    {
+                        id: 2,
+                        type: "multiple",
+                        question: "ما الفرق بين الغزل العفيف والغزل الصريح في الشعر الجاهلي؟",
+                        options: [
+                            { text: "العفيف يصف المشاعر فقط، والصريح يصف الجسد", correct: true },
+                            { text: "العفيف للشباب، والصريح للشيوخ", correct: false },
+                            { text: "العفيف في المدن، والصريح في البادية", correct: false },
+                            { text: "العفيف باللغة الفصحى، والصريح باللهجة العامية", correct: false }
+                        ],
+                        answer: "الغزل العفيف يصف المشاعر والعواطف فقط، بينما الغزل الصريح يصف محاسن المرأة الجسدية بشكل مباشر."
+                    },
+                    {
+                        id: 3,
+                        type: "multiple",
+                        question: "ما المقصود بالفخر في الشعر الجاهلي؟",
+                        options: [
+                            { text: "التغني بالأمجاد والصفات الحميدة للنفس أو القبيلة", correct: true },
+                            { text: "وصف جمال الطبيعة والصحراء", correct: false },
+                            { text: "التعبير عن الحزن على فقدان الأحبة", correct: false },
+                            { text: "طلب العفو والصفح من الخصوم", correct: false }
+                        ],
+                        answer: "الفخر هو التغني بالأمجاد والصفات الحميدة للنفس أو القبيلة، ويكون عادةً بادعاء أشياء ليست في متناول الناس كلهم."
+                    },
+                    {
+                        id: 4,
+                        type: "multiple",
+                        question: "ما نوع الفخر في قول الشاعر: 'أنا الكرمي لا أبغي بذا بدلاً'؟",
+                        options: [
+                            { text: "فخر ذاتي", correct: true },
+                            { text: "فخر قبلي", correct: false },
+                            { text: "فخر ديني", correct: false },
+                            { text: "فخر حربي", correct: false }
+                        ],
+                        answer: "هذا فخر ذاتي، حيث يفتخر الشاعر بنفسه وبصفاته الشخصية."
+                    },
+                    {
+                        id: 5,
+                        type: "multiple",
+                        question: "الغرض الشعري الذي يعتبر أهو أغراض الشعر الجاهلي",
+                        options: [
+                            { text: "الوصف", correct: false },
+                            { text: "الغزل", correct: true },
+                            { text: "المدح", correct: false },
+                            { text: "الرثاء", correct: false }
+                        ],
+                        answer: "الغزل. يعتبر الغزل من أهم أغراض الشعر الجاهلي لأنه أكثرها تأثيراً وإثارة للمشاعر."
+                    },
+                    {
+                        id: 6,
+                        type: "multiple",
+                        question: "الغرض الشعري الجاهلي الذي يعتبر فنًا مطروقًا من الشعراء تنفقًا به واتخذوه جلية لقصائدهم وزينة لأشعارهم، إذ جعلوه مقدمة لبعض قصائدهم",
+                        options: [
+                            { text: "الوصف", correct: false },
+                            { text: "الفخر", correct: false },
+                            { text: "المدح", correct: false },
+                            { text: "الغزل", correct: true }
+                        ],
+                        answer: "الغزل. كان الشعراء يفتتحون قصائدهم بالغزل لأنه فن مطروق وجعلوه جلية لقصائدهم وزينة لأشعارهم."
+                    },
+                    {
+                        id: 7,
+                        type: "multiple",
+                        question: "البعد الذي اهتم به الدارسون في بيانه للمقدمة الغزلية بسبب تأثيره في السامع واستمالة الممدوح",
+                        options: [
+                            { text: "البعد النفسي", correct: true },
+                            { text: "البعد الثقافي", correct: false },
+                            { text: "البعد الاجتماعي", correct: false },
+                            { text: "البعد الإنساني", correct: false }
+                        ],
+                        answer: "البعد النفسي. اهتم الدارسون بالبعد النفسي للمقدمة الغزلية لأنه يؤثر في السامع ويستمال به الممدوح."
+                    },
+                    {
+                        id: 8,
+                        type: "multiple",
+                        question: "الغرض الشعري الذي يمثل التغني بالأمجاد، ويكون عادةً بادعاء أشياء للنفس أو للقبيلة ليست في متناول الناس كلهم",
+                        options: [
+                            { text: "المدح", correct: false },
+                            { text: "الوصف", correct: false },
+                            { text: "الفخر", correct: true },
+                            { text: "الغزل", correct: false }
+                        ],
+                        answer: "الفخر. الفخر هو التغني بالأمجاد ويكون بادعاء أشياء للنفس أو للقبيلة ليست في متناول الناس كلهم."
+                    },
+                    {
+                        id: 9,
+                        type: "multiple",
+                        question: "جميع الأبيات الشعرية تمثل فخر الشاعر بنفسه ما عدا",
+                        options: [
+                            { text: "لخولة أطلال ببرقة ثهمد", correct: false },
+                            { text: "حكم سيوفك في رقاب الغزل", correct: true },
+                            { text: "بأنّا نورد المنايا بيضًا", correct: false },
+                            { text: "أو أذكرت فرسان عيس نسبتي", correct: false }
+                        ],
+                        answer: "حكم سيوفك في رقاب الغزل. هذا البيت يمثل فخراً قبلياً وليس فخراً ذاتياً."
+                    },
+                    {
+                        id: 10,
+                        type: "multiple",
+                        question: "الغرض الشعري الذي يمثله البيت الشعري: 'أبا هند فلا تعجل علينا'",
+                        options: [
+                            { text: "الفخر بالقبيلة", correct: true },
+                            { text: "الفخر بالذات", correct: false },
+                            { text: "المدح", correct: false },
+                            { text: "الرثاء", correct: false }
+                        ],
+                        answer: "الفخر بالقبيلة. هذا البيت من شعر الفخر القبلي حيث يفتخر الشاعر بقومه وانتصارهم."
+                    },
+                    {
+                        id: 11,
+                        type: "multiple",
+                        question: "المناسبة التي يمثلها البيتان الشعريان: 'أبا هند فلا تعجل علينا' و 'بأنّا نورد المنايا بيضًا'",
+                        options: [
+                            { text: "يصف الشاعر انتصار قومه على عدوه", correct: false },
+                            { text: "يفخر الشاعر بانتصاره على عدوه", correct: false },
+                            { text: "يمدح الشاعر قومه بسبب انتصارهم على عدوه", correct: false },
+                            { text: "يفخر الشاعر بانتصار قومه على عدوه", correct: true }
+                        ],
+                        answer: "يفخر الشاعر بانتصار قومه على عدوه. هذان البيتان يمثلان فخر الشاعر بانتصار قومه على العدو."
+                    },
+                    {
+                        id: 12,
+                        type: "multiple",
+                        question: "الغرض الشعري الذي يتسم بصدق العاطفة في الشعر الجاهلي هو:",
+                        options: [
+                            { text: "الوصف", correct: false },
+                            { text: "المدح", correct: false },
+                            { text: "الفخر", correct: false },
+                            { text: "الرثاء", correct: true }
+                        ],
+                        answer: "الرثاء. الرثاء يتسم بصدق العاطفة لأنه ينبع من الحزن الحقيقي على الفقد."
+                    },
+                    {
+                        id: 13,
+                        type: "multiple",
+                        question: "المحور الذي يمثله التعريف التالي: 'بكاء الأهل والأقارب والأحبة عند موتهم' ضمن المحاور التي تقوم عليها قصيدة الرثاء؟",
+                        options: [
+                            { text: "النَّدب", correct: true },
+                            { text: "التأبين", correct: false },
+                            { text: "العزاء", correct: false },
+                            { text: "اللطم", correct: false }
+                        ],
+                        answer: "النَّدب. النَّدب هو بكاء الأهل والأقارب والأحبة عند موتهم."
+                    },
+                    {
+                        id: 14,
+                        type: "multiple",
+                        question: "المحور الذي يمثله التعريف التالي: 'الثناء على الميت وذكر محاسنه وأفضاله' ضمن المحاور التي تقوم عليها قصيدة الرثاء؟",
+                        options: [
+                            { text: "النَّدب", correct: false },
+                            { text: "التأبين", correct: true },
+                            { text: "العزاء", correct: false },
+                            { text: "اللطم", correct: false }
+                        ],
+                        answer: "التأبين. التأبين هو الثناء على الميت وذكر محاسنه وأفضاله."
+                    },
+                    {
+                        id: 15,
+                        type: "multiple",
+                        question: "جميع الأبيات الشعرية الآتية تمثل رثاء النفس في الشعر الجاهلي ما عدا:",
+                        options: [
+                            { text: "أسائلة غضيرة عن أبيها خلال الجيش تعترف الركائيا", correct: false },
+                            { text: "رهين يلّى، وكل فتى ستبيّنى فأذري الدمع والتجربي الاتبخانا", correct: false },
+                            { text: "وإن صخرًا لحامينا وسيّدًا وإن طمعًا بأن السهم صائبا", correct: true },
+                            { text: "ثمّت أنّ أولوي لها بتهب وأمّ تطع بأن السهم صائبا", correct: false }
+                        ],
+                        answer: "وإن صخرًا لحامينا وسيّدًا وإن طمعًا بأن السهم صائبا. هذا البيت يمثل رثاء الآخر وليس رثاء النفس."
+                    },
+                    {
+                        id: 16,
+                        type: "multiple",
+                        question: "يمثل البيت الشعري ليشر بن أبي خازم الأسدي: 'رهين يلّى، وكل فتى ستبيّنى فأذري الدمع والتجربي الاتبخانا'",
+                        options: [
+                            { text: "رثاء النفس", correct: true },
+                            { text: "الهجاء", correct: false },
+                            { text: "المدح", correct: false },
+                            { text: "الغزل", correct: false }
+                        ],
+                        answer: "رثاء النفس. هذا البيت يمثل رثاء النفس حيث يرثي الشاعر نفسه وهو على فراش الموت."
+                    },
+                    {
+                        id: 17,
+                        type: "multiple",
+                        question: "أهم غرض شعري اشتهرت به الخنساء هو:",
+                        options: [
+                            { text: "رثاء النفس", correct: false },
+                            { text: "رثاء الأهل", correct: true },
+                            { text: "الفخر القبلي", correct: false },
+                            { text: "المدح", correct: false }
+                        ],
+                        answer: "رثاء الأهل. اشتهرت الخنساء برثاء أخيها صخر، وهو من أبلغ ما قيل في الرثاء."
+                    },
+                    {
+                        id: 18,
+                        type: "multiple",
+                        question: "من القيم التي كان الشعراء في العصر الجاهلي يمدحون القبائل من أجلها:",
+                        options: [
+                            { text: "كثرة الأموال والذهب", correct: false },
+                            { text: "جمال النساء والقصور", correct: false },
+                            { text: "الشجاعة والكرم ورعاية حقوق الجوار", correct: true },
+                            { text: "كثرة الأبناء والأعجام", correct: false }
+                        ],
+                        answer: "الشجاعة والكرم ورعاية حقوق الجوار. هذه من أهم القيم التي كان الشعراء يمدحون بها القبائل في العصر الجاهلي."
+                    },
+                    {
+                        id: 19,
+                        type: "multiple",
+                        question: "من هو هانئة بن علي الذي مدحه الأعشى؟",
+                        options: [
+                            { text: "شاعر جاهلي من بني تميم", correct: false },
+                            { text: "سيد بني حنيفة", correct: false },
+                            { text: "ملك من ملوك الغساسنة", correct: false },
+                            { text: "ملك من ملوك المناذرة", correct: true }
+                        ],
+                        answer: "ملك من ملوك المناذرة. مدح الأعشى هانئة بن علي الذي كان ملكاً من ملوك المناذرة."
+                    },
+                    {
+                        id: 20,
+                        type: "multiple",
+                        question: "الخاصية التي امتاز بها غرض المدح في أواخر العصر الجاهلي هي:",
+                        options: [
+                            { text: "ارتباطه بالقيم الدينية", correct: false },
+                            { text: "اتخاذ الشعراء المديح وسيلة إلى الكسب", correct: true },
+                            { text: "اقتصاره على مدح الأقارب", correct: false },
+                            { text: "اندماجه مع غرض الرثاء في القصائد", correct: false }
+                        ],
+                        answer: "اتخاذ الشعراء المديح وسيلة إلى الكسب. في أواخر العصر الجاهلي، اتخذ الشعراء المديح وسيلة إلى الكسب والعطايا."
+                    },
+                    {
+                        id: 21,
+                        type: "multiple",
+                        question: "الشعراء الذين اتخذوا المديح وسيلة إلى الكسب:",
+                        options: [
+                            { text: "حسان بن ثابت ولبيد بن ربيعة والنابغة", correct: false },
+                            { text: "امرؤ القيس وعمرو بن كلثوم والنابغة", correct: false },
+                            { text: "الأعشى وحسان بن ثابت والنابغة", correct: false },
+                            { text: "الأعشى والنابغة الذبياني", correct: true }
+                        ],
+                        answer: "الأعشى والنابغة الذبياني. هذان الشاعران اتخذا المديح وسيلة إلى الكسب في أواخر العصر الجاهلي."
+                    },
+                    {
+                        id: 22,
+                        type: "multiple",
+                        question: "الغرض الشعري الذي استعان به الشعراء في العصر الجاهلي لرسم حياتهم وتصوير ما فيها من مقومات وعناصر هو:",
+                        options: [
+                            { text: "الرثاء", correct: false },
+                            { text: "الفخر", correct: false },
+                            { text: "الوصف", correct: true },
+                            { text: "المدح", correct: false }
+                        ],
+                        answer: "الوصف. استعان الشعراء بالوصف لرسم حياتهم وتصوير ما فيها من مقومات وعناصر."
+                    },
+                    {
+                        id: 23,
+                        type: "multiple",
+                        question: "الحيوان الذي أبدع الشاعر الجاهلي في ربطه بالرحلة والظلمة والهواجس النفسية:",
+                        options: [
+                            { text: "الناقة", correct: false },
+                            { text: "الخيل", correct: false },
+                            { text: "حمار الوحش", correct: false },
+                            { text: "الذئب", correct: true }
+                        ],
+                        answer: "الذئب. أبدع الشعراء في ربط الذئب بالرحلة والظلمة والهواجس النفسية للشاعر."
+                    },
+                    {
+                        id: 24,
+                        type: "multiple",
+                        question: "الحيوان الذي أكثر الشاعر الجاهلي من وصفه في مسيرة الرحلة وأسقط عليه مشاعره:",
+                        options: [
+                            { text: "الناقة", correct: true },
+                            { text: "الخيل", correct: false },
+                            { text: "حمار الوحش", correct: false },
+                            { text: "الذئب", correct: false }
+                        ],
+                        answer: "الناقة. أكثر الشعراء من وصف الناقة في مسيرة الرحلة وأسقطوا عليها مشاعرهم لأنها أقدر على التحمل."
+                    },
+                    {
+                        id: 25,
+                        type: "multiple",
+                        question: "بناء على دراستك لغرض الوصف في الشعر الجاهلي، الجملة الصحيحة فيما يأتي هي:",
+                        options: [
+                            { text: "وقف الشاعر الجاهلي عند المظهر العام للحياة في الوصف", correct: false },
+                            { text: "إن الوصف الجاهلي كان أقرب إلى التحليل الأدبي", correct: false },
+                            { text: "إن الوصف الجاهلي كان وصفاً واقعياً أدبياً", correct: true },
+                            { text: "رسم الشاعر الجاهلي بكلماته الأفكار العامة فقط للطبيعة", correct: false }
+                        ],
+                        answer: "إن الوصف الجاهلي كان وصفاً واقعياً أدبياً. كان الوصف الجاهلي واقعياً أدبياً يضفي الشاعر عليه لمساته الشعرية الفنية."
+                    },
+                    {
+                        id: 26,
+                        type: "multiple",
+                        question: "'كملمود صخر حطّه السيل من على مَرْكَ مِنْه مقيل مدير معًا' الحيوان الذي تم وصفه في البيت الشعري السابق",
+                        options: [
+                            { text: "الناقة", correct: false },
+                            { text: "الخيل", correct: true },
+                            { text: "حمار الوحش", correct: false },
+                            { text: "الذئب", correct: false }
+                        ],
+                        answer: "الخيل. هذا البيت لامرئ القيس يصف فيه حركات الخيل."
+                    },
+                    {
+                        id: 27,
+                        type: "multiple",
+                        question: "'زعانف لأمضي الهم عند اختضاره بهوجاء مرقال تروع وتغني' الحيوان الذي تم وصفه في البيت الشعري السابق",
+                        options: [
+                            { text: "الناقة", correct: false },
+                            { text: "الخيل", correct: false },
+                            { text: "حمار الوحش", correct: false },
+                            { text: "الذئب", correct: true }
+                        ],
+                        answer: "الذئب. هذا البيت يصف الذئب في الشعر الجاهلي."
+                    },
+                    {
+                        id: 28,
+                        type: "essay",
+                        question: "اذكر أهم أغراض الشعر الجاهلي مع تعريف مختصر لكل غرض.",
+                        answer: "أهم أغراض الشعر الجاهلي:<br><br>1) <strong>الغزل:</strong> التغني بالمرأة والتعبير عن حبها.<br>2) <strong>الفخر:</strong> التغني بالأمجاد والصفات الحميدة للنفس أو القبيلة.<br>3) <strong>الرثاء:</strong> البكاء على الميت والثناء عليه.<br>4) <strong>المدح:</strong> الإشادة والثناء على الممدوح.<br>5) <strong>الوصف:</strong> تصوير الطبيعة والحياة وما فيها.<br>6) <strong>الهجاء:</strong> ذم الشخص أو القبيلة وتعداد مساوئها.<br>7) <strong>الحماسة:</strong> وصف الشجاعة والبسالة في الحرب.<br>8) <strong>العتاب:</strong> توجيه اللوم بلطف على تقصير ما."
+                    },
+                    {
+                        id: 29,
+                        type: "essay",
+                        question: "ما هي خصائص شعر الرثاء في العصر الجاهلي؟",
+                        answer: "خصائص شعر الرثاء في العصر الجاهلي:<br><br>1) <strong>صدق العاطفة:</strong> حيث ينبع الحزن من القلب.<br>2) <strong>التأبين:</strong> ذكر محاسن الميت وفضائله.<br>3) <strong>البكاء والنحيب:</strong> التعبير عن الحزن بالدموع.<br>4) <strong>التذكير بالنهاية:</strong> أن الموت مصير كل حي.<br>5) <strong>ذكر الأثر:</strong> تأثير الفقد على الأهل والأصدقاء.<br>6) <strong>رثاء النفس:</strong> بعض الشعراء يرثون أنفسهم عند دنو الأجل.<br>7) <strong>المبالغة أحياناً:</strong> في وصف الحزن والألم."
+                    },
+                    {
+                        id: 30,
+                        type: "essay",
+                        question: "ما الفرق بين المدح في أوائل العصر الجاهلي وآخره؟",
+                        answer: "الفرق بين المدح في أوائل العصر الجاهلي وآخره:<br><br><strong>في أوائل العصر الجاهلي:</strong><br>1) كان المدح يعبر عن إعجاب حقيقي بالممدوح.<br>2) كان يتركز على مدح القبيلة وقيمها.<br>3) كان جزءاً من الحياة الاجتماعية.<br><br><strong>في أواخر العصر الجاهلي:</strong><br>1) أصبح المدح وسيلة للكسب والعطايا.<br>2) تحول إلى مدح الحكام والأمراء.<br>3) أصبح الشعراء يتنقلون بين البلاطات لمدح الحكام.<br>4) ظهرت المبالغة والإغراق في المدح.<br>5) أصبح المدح حرفة يتكسب منها الشعراء."
+                    },
+                    {
+                        id: 31,
+                        type: "essay",
+                        question: "اذكر أهم الشعراء الذين اشتهروا بكل غرض من أغراض الشعر الجاهلي.",
+                        answer: "أهم الشعراء حسب الأغراض:<br><br>1) <strong>الغزل:</strong> امرؤ القيس، عنترة بن شداد.<br>2) <strong>الفخر:</strong> عمرو بن كلثوم، عنترة بن شداد.<br>3) <strong>الرثاء:</strong> الخنساء (رثاء أخيها صخر).<br>4) <strong>المدح:</strong> النابغة الذبياني، زهير بن أبي سلمى.<br>5) <strong>الوصف:</strong> امرؤ القيس (وصف الفرس والصيد).<br>6) <strong>الهجاء:</strong> الحطيئة.<br>7) <strong>الحماسة:</strong> عنترة بن شداد، عمرو بن كلثوم.<br>8) <strong>شعر الصعاليك:</strong> الشنفرى، تأبط شراً، عروة بن الورد."
+                    }
+                ]
+            },
+            
+            lesson3: {
+                id: 3,
+                name: "الدرس الثالث: خصائص الشعر الجاهلي",
+                questions: [
+                    {
+                        id: 1,
+                        type: "multiple",
+                        question: "ما المقصود بـ 'وحدة القصيدة' في الشعر الجاهلي؟",
+                        options: [
+                            { text: "التزام الشاعر بوحدة الموضوع والوزن والقافية", correct: true },
+                            { text: "كتابة القصيدة في موضوع واحد فقط", correct: false },
+                            { text: "استخدام لغة واحدة في القصيدة", correct: false },
+                            { text: "التزام القصيدة بطول معين", correct: false }
+                        ],
+                        answer: "وحدة القصيدة تعني التزام الشاعر بوحدة الموضوع والوزن والقافية، حيث يلتزم بحرف الروي والقافية في نهاية كل بيت شعري."
+                    },
+                    {
+                        id: 2,
+                        type: "multiple",
+                        question: "ما السمة الفنية التي غلبت على الوصف في الشعر الجاهلي؟",
+                        options: [
+                            { text: "الواقعية والتسجيل الدقيق للبيئة", correct: true },
+                            { text: "الخيال المجنح والمبالغة", correct: false },
+                            { text: "الرمزية والإيحاء", correct: false },
+                            { text: "التجريد والتعقيد", correct: false }
+                        ],
+                        answer: "غلبت الواقعية والتسجيل الدقيق للبيئة على الوصف في الشعر الجاهلي، حيث كان الشاعر يصوّر ويصوغ الواقع المرئي بدقة."
+                    },
+                    {
+                        id: 3,
+                        type: "multiple",
+                        question: "ما الذي يميز لغة الشعر الجاهلي؟",
+                        options: [
+                            { text: "جزالة الألفاظ ووضوح المعاني", correct: true },
+                            { text: "تعقيد التراكيب وغموض المعاني", correct: false },
+                            { text: "استخدام اللهجات المحلية", correct: false },
+                            { text: "التكلف والصنعة اللفظية", correct: false }
+                        ],
+                        answer: "تمتاز لغة الشعر الجاهلي بجزالة الألفاظ ووضوح المعاني، وخلوها من التعقيد والغموض."
+                    },
+                    {
+                        id: 4,
+                        type: "multiple",
+                        question: "ما المقصود بـ 'الصورة الشعرية' في الشعر الجاهلي؟",
+                        options: [
+                            { text: "التشبيه والاستعارة المستمدة من البيئة المحيطة", correct: true },
+                            { text: "الوصف الدقيق للأشخاص", correct: false },
+                            { text: "رسم لوحة فنية بالألفاظ", correct: false },
+                            { text: "التصوير الفوتوغرافي بالكلمات", correct: false }
+                        ],
+                        answer: "الصورة الشعرية في الشعر الجاهلي تعتمد على التشبيه والاستعارة المستمدة من البيئة المحيطة بالشاعر، حيث يستقي أخيلته من العالم الحسي المحيط به."
+                    },
+                    {
+                        id: 5,
+                        type: "multiple",
+                        question: "السمة الفنية التي غلبت على الوصف في الشعر الجاهلي",
+                        options: [
+                            { text: "الرمزية في التصوير", correct: false },
+                            { text: "انتزاع الصور من الواقع المادي", correct: true },
+                            { text: "غياب الخيال عن التصوير", correct: false },
+                            { text: "التجريد والتعقيد", correct: false }
+                        ],
+                        answer: "انتزاع الصور من الواقع المادي. كان الشعراء الجاهليون يستقون صورهم الشعرية من الواقع المادي المحيط بهم."
+                    },
+                    {
+                        id: 6,
+                        type: "multiple",
+                        question: "السمة الفنية البارزة في البيت الشعري: 'وإن صخرًا لتأتمّ الهداة به كأنه علم في رأسه نار'",
+                        options: [
+                            { text: "توظيف الحكمة", correct: false },
+                            { text: "غموض في المعاني", correct: false },
+                            { text: "انتزاع الصور من عالمه المادي", correct: true },
+                            { text: "الميل إلى الصور العقلية", correct: false }
+                        ],
+                        answer: "انتزاع الصور من عالمه المادي. هذا البيت يمثل سمة انتزاع الصور من العالم المادي حيث شبه صخراً بالعلم الذي في رأسه نار."
+                    },
+                    {
+                        id: 7,
+                        type: "multiple",
+                        question: "السمة الفنية التي غلبت على ألفاظ الغزل في الشعر الجاهلي",
+                        options: [
+                            { text: "ألفاظها رقيقة سلسة", correct: true },
+                            { text: "ألفاظها قوية جزلة", correct: false },
+                            { text: "غموض في المعاني", correct: false },
+                            { text: "صعوبة الألفاظ والمعاني", correct: false }
+                        ],
+                        answer: "ألفاظها رقيقة سلسة. ألفاظ الغزل في الشعر الجاهلي كانت رقيقة سلسة تناسب طبيعة هذا الغرض الشعري."
+                    },
+                    {
+                        id: 8,
+                        type: "multiple",
+                        question: "القصيدة التي تقوم على قالب بنائي أساسه تقديم موضوعات القصيدة - قصيدة المدح",
+                        options: [
+                            { text: "صحيحة", correct: false },
+                            { text: "خاطئة", correct: true }
+                        ],
+                        answer: "خاطئة. القصيدة التي تقوم على قالب بنائي أساسه تقديم موضوعات القصيدة هي القصيدة الجاهلية العامة، وليست قصراً على قصيدة المدح."
+                    },
+                    {
+                        id: 9,
+                        type: "multiple",
+                        question: "القصيدة التي تقوم على إرادة الموضوع - قصيدة الرثاء",
+                        options: [
+                            { text: "صحيحة", correct: false },
+                            { text: "خاطئة", correct: true }
+                        ],
+                        answer: "خاطئة. جميع القصائد الجاهلية تقوم على إرادة الموضوع، وليس قصراً على قصيدة الرثاء."
+                    },
+                    {
+                        id: 10,
+                        type: "multiple",
+                        question: "القصيدة التي معظم قصائدها تخلو من المقدمة الطللية، لغلبة الحزن عليه - قصائد الرثاء",
+                        options: [
+                            { text: "صحيحة", correct: true },
+                            { text: "خاطئة", correct: false }
+                        ],
+                        answer: "صحيحة. معظم قصائد الرثاء تخلو من المقدمة الطللية لغلبة الحزن على الشاعر."
+                    },
+                    {
+                        id: 11,
+                        type: "essay",
+                        question: "اذكر أهم الخصائص المعنوية للشعر الجاهلي.",
+                        answer: "أهم الخصائص المعنوية للشعر الجاهلي:<br><br>1) <strong>الوضوح والصراحة:</strong> في التعبير عن المشاعر والأفكار.<br>2) <strong>الصدق:</strong> في التعبير عن الواقع والحياة.<br>3) <strong>تنوع الموضوعات:</strong> حسب تنوع الحياة.<br>4) <strong>العمق الإنساني:</strong> التعبير عن مشاعر إنسانية عامة.<br>5) <strong>الارتباط بالبيئة:</strong> انعكاس البيئة الصحراوية في المعاني.<br>6) <strong>القيم الأخلاقية:</strong> الدعوة إلى الفضائل والنهي عن الرذائل.<br>7) <strong>التوثيق التاريخي:</strong> تسجيل الأحداث والأيام.<br>8) <strong>التكامل الفني:</strong> بين الشكل والمضمون."
+                    },
+                    {
+                        id: 12,
+                        type: "essay",
+                        question: "ما هي الخصائص الفنية للشعر الجاهلي؟",
+                        answer: "الخصائص الفنية للشعر الجاهلي:<br><br>1) <strong>بناء القصيدة:</strong> المقدمة الطللية ثم الانتقال إلى الغرض الرئيس.<br>2) <strong>الوحدة العضوية:</strong> ترابط أجزاء القصيدة.<br>3) <strong>جودة الصياغة:</strong> إحكام السبك وروعة الأسلوب.<br>4) <strong>جمال التصوير:</strong> الصور المستمدة من البيئة.<br>5) <strong>تناسق الموسيقى:</strong> الإيقاع المناسب للمعنى.<br>6) <strong>الاقتصاد اللفظي:</strong> الإيجاز مع البلاغة.<br>7) <strong>تنوع الأساليب:</strong> الخبرية والإنشائية.<br>8) <strong>الانزياحات البلاغية:</strong> التشبيه، الاستعارة، الكناية."
+                    },
+                    {
+                        id: 13,
+                        type: "essay",
+                        question: "كيف كان الشعر الجاهلي وثيقة اجتماعية وتاريخية؟",
+                        answer: "كان الشعر الجاهلي وثيقة اجتماعية وتاريخية من خلال:<br><br>1) <strong>تسجيل العادات والتقاليد:</strong> مثل الكرم والشجاعة.<br>2) <strong>توثيق الأحداث التاريخية:</strong> كحرب البسوس ويوم ذي قار.<br>3) <strong>وصف النظام الاجتماعي:</strong> القبيلة والعصبية القبلية.<br>4) <strong>تصوير الحياة الاقتصادية:</strong> الرعي والتجارة.<br>5) <strong>توثيق العلاقات بين القبائل:</strong> التحالفات والعداوات.<br>6) <strong>وصف البيئة الجغرافية:</strong> الصحراء والواحات.<br>7) <strong>تسجيل الأنساب:</strong> أنساب القبائل والعشائر.<br>8) <strong>تصوير الحياة اليومية:</strong> السفر، الصيد، الحروب."
+                    }
+                ]
+            },
+            
+            lesson4: {
+                id: 4,
+                name: "الدرس الرابع: المعلقات في الشعر الجاهلي",
+                questions: [
+                    {
+                        id: 1,
+                        type: "multiple",
+                        question: "ما سبب تسمية المعلقات بهذا الاسم؟",
+                        options: [
+                            { text: "لتعليقها على ستار الكعبة", correct: false },
+                            { text: "لنفاستها كما يتعلق القلب بالنفيس", correct: true },
+                            { text: "لطولها وتعليقها في الذاكرة", correct: false },
+                            { text: "لتعليقها في مجالس الشعر", correct: false }
+                        ],
+                        answer: "سُميت المعلقات بهذا الاسم لنفاستها، إذ إن 'المعلَّق' في اللغة هو النفيس من كل شيء يتعلق به القلب، وليس لأنها علقت على الكعبة كما يشاع."
+                    },
+                    {
+                        id: 2,
+                        type: "multiple",
+                        question: "كم عدد المعلقات حسب أكثر التصنيفات شيوعاً؟",
+                        options: [
+                            { text: "سبع معلقات", correct: true },
+                            { text: "عشر معلقات", correct: false },
+                            { text: "خمس معلقات", correct: false },
+                            { text: "اثنتا عشرة معلقة", correct: false }
+                        ],
+                        answer: "عدد المعلقات سبع حسب التصنيف الأشهر، وهناك من يضيف إليها ثلاثاً فتكون عشر معلقات."
+                    },
+                    {
+                        id: 3,
+                        type: "multiple",
+                        question: "من صاحب المعلقة التي مطلعها: 'قفا نبك من ذكرى حبيب ومنزل'؟",
+                        options: [
+                            { text: "امرؤ القيس", correct: true },
+                            { text: "طرفة بن العبد", correct: false },
+                            { text: "زهير بن أبي سلمى", correct: false },
+                            { text: "عنترة بن شداد", correct: false }
+                        ],
+                        answer: "هذه المعلقة لامرئ القيس، وهو أشهر شعراء المعلقات والملك الضليل."
+                    },
+                    {
+                        id: 4,
+                        type: "multiple",
+                        question: "ما الغرض الرئيسي لمعلقة عنترة بن شداد؟",
+                        options: [
+                            { text: "الفخر والحماسة", correct: true },
+                            { text: "الغزل العفيف", correct: false },
+                            { text: "الوصف الدقيق", correct: false },
+                            { text: "الرثاء والحزن", correct: false }
+                        ],
+                        answer: "الغرض الرئيسي لمعلقة عنترة بن شداد هو الفخر والحماسة، حيث يفتخر بشجاعته وبأسه في الحرب."
+                    },
+                    {
+                        id: 5,
+                        type: "multiple",
+                        question: "صاحب المعلقة التي مطالعها: 'ودع هريرة إن الركب مرتحل'",
+                        options: [
+                            { text: "النابغة", correct: false },
+                            { text: "الحارث بن حزة", correct: true },
+                            { text: "لبيد بن ربيعة", correct: false },
+                            { text: "الأعشى", correct: false }
+                        ],
+                        answer: "الحارث بن حزة. معلقة الحارث بن حزة تبدأ بهذا المطلع."
+                    },
+                    {
+                        id: 6,
+                        type: "multiple",
+                        question: "صاحب المعلقة التي مطالعها: 'يا دار مية بالعلياء فالسند'",
+                        options: [
+                            { text: "النابغة", correct: true },
+                            { text: "الحارث بن حزة", correct: false },
+                            { text: "لبيد بن ربيعة", correct: false },
+                            { text: "الأعشى", correct: false }
+                        ],
+                        answer: "النابغة الذبياني. معلقة النابغة تبدأ بهذا المطلع."
+                    },
+                    {
+                        id: 7,
+                        type: "multiple",
+                        question: "صاحب المعلقة التي مطالعها: 'آذنتنا ببينها أسماء'",
+                        options: [
+                            { text: "النابغة", correct: false },
+                            { text: "الحارث بن حزة", correct: true },
+                            { text: "لبيد بن ربيعة", correct: false },
+                            { text: "الأعشى", correct: false }
+                        ],
+                        answer: "الحارث بن حزة. هذه أيضاً معلقة الحارث بن حزة."
+                    },
+                    {
+                        id: 8,
+                        type: "multiple",
+                        question: "صاحب المعلقة التي مطالعها: 'هل غادر الشعراء من متردم'",
+                        options: [
+                            { text: "طرفة بن العبد", correct: false },
+                            { text: "عنترة العبسي", correct: true },
+                            { text: "لبيد بن ربيعة", correct: false },
+                            { text: "الأعشى", correct: false }
+                        ],
+                        answer: "عنترة العبسي (عنترة بن شداد). معلقة عنترة تبدأ بهذا المطلع."
+                    },
+                    {
+                        id: 9,
+                        type: "multiple",
+                        question: "صاحب المعلقة التي مطالعها: 'أمن أم أوفى دمنة لم تكلم'",
+                        options: [
+                            { text: "زهير بن أبي سلمى", correct: true },
+                            { text: "طرفة بن العبد", correct: false },
+                            { text: "النابغة", correct: false },
+                            { text: "لبيد بن ربيعة", correct: false }
+                        ],
+                        answer: "زهير بن أبي سلمى. معلقة زهير بن أبي سلمى تبدأ بهذا المطلع."
+                    },
+                    {
+                        id: 10,
+                        type: "multiple",
+                        question: "صاحب المعلقة التي مطالعها: 'لخولة أطلال ببرقة ثهمد'",
+                        options: [
+                            { text: "طرفة بن العبد", correct: true },
+                            { text: "امرؤ القيس", correct: false },
+                            { text: "عنترة بن شداد", correct: false },
+                            { text: "الحارث بن حزة", correct: false }
+                        ],
+                        answer: "طرفة بن العبد. معلقة طرفة بن العبد تبدأ بهذا المطلع."
+                    },
+                    {
+                        id: 11,
+                        type: "multiple",
+                        question: "صاحب المعلقة التي مطالعها: 'عفت الديار محلها فمقامها'",
+                        options: [
+                            { text: "لبيد بن ربيعة", correct: true },
+                            { text: "عمرو بن كلثوم", correct: false },
+                            { text: "النابغة", correct: false },
+                            { text: "الأعشى", correct: false }
+                        ],
+                        answer: "لبيد بن ربيعة. معلقة لبيد بن ربيعة تبدأ بهذا المطلع."
+                    },
+                    {
+                        id: 12,
+                        type: "multiple",
+                        question: "صاحب المعلقة التي مطالعها: 'ألا هبي بصحنك فاصبحينا'",
+                        options: [
+                            { text: "عمرو بن كلثوم", correct: true },
+                            { text: "النابغة", correct: false },
+                            { text: "الحارث بن حزة", correct: false },
+                            { text: "الأعشى", correct: false }
+                        ],
+                        answer: "عمرو بن كلثوم. معلقة عمرو بن كلثوم تبدأ بهذا المطلع."
+                    },
+                    {
+                        id: 13,
+                        type: "essay",
+                        question: "اذكر أسماء شعراء المعلقات السبعة.",
+                        answer: "شعراء المعلقات السبعة هم:<br><br>1) <strong>امرؤ القيس:</strong> صاحب 'قفا نبك من ذكرى حبيب ومنزل'.<br>2) <strong>طرفة بن العبد:</strong> صاحب 'لخولة أطلال ببرقة ثهمد'.<br>3) <strong>زهير بن أبي سلمى:</strong> صاحب 'أمن أم أوفى دمنة لم تكلم'.<br>4) <strong>لبيد بن ربيعة:</strong> صاحب 'عفت الديار محلها فمقامها'.<br>5) <strong>عمرو بن كلثوم:</strong> صاحب 'ألا هبي بصحنك فاصبحينا'.<br>6) <strong>عنترة بن شداد:</strong> صاحب 'هل غادر الشعراء من متردم'.<br>7) <strong>الحارث بن حِلِّزة:</strong> صاحب 'آذنتنا ببينها أسماء'."
+                    },
+                    {
+                        id: 14,
+                        type: "essay",
+                        question: "ما أهمية المعلقات في الشعر الجاهلي؟",
+                        answer: "أهمية المعلقات في الشعر الجاهلي:<br><br>1) <strong>الذروة الفنية:</strong> تمثل قمة الإبداع الشعري الجاهلي.<br>2) <strong>النموذج الأمثل:</strong> للقصيدة الجاهلية في بنائها وأسلوبها.<br>3) <strong>التوثيق التاريخي:</strong> تسجيل أحداث وأيام العرب.<br>4) <strong>المرجع اللغوي:</strong> مصدر مهم لدراسة اللغة العربية الفصحى.<br>5) <strong>الأثر الأدبي:</strong> تأثيرها على الأجيال اللاحقة من الشعراء.<br>6) <strong>التنوع الفني:</strong> تجسيد مختلف الأغراض الشعرية.<br>7) <strong>العمق الإنساني:</strong> تعبير عن مشاعر إنسانية خالدة.<br>8) <strong>الأصالة الفنية:</strong> تمثل الخصائص الأصيلة للشعر العربي."
+                    },
+                    {
+                        id: 15,
+                        type: "essay",
+                        question: "ما الفرق بين المعلقات والمذهبات؟",
+                        answer: "الفرق بين المعلقات والمذهبات:<br><br><strong>المعلقات:</strong><br>1) القصائد السبع أو العشر المشهورة.<br>2) سُميت لنفاستها وتعلق القلب بها.<br>3) تمثل الذروة الفنية للشعر الجاهلي.<br>4) اشتهرت وذاعت بين العرب.<br><br><strong>المذهبات:</strong><br>1) قصائد تنتهي كل أبياتها بحرف الذال.<br>2) سُميت بذلك لانتهائها بحرف الذال.<br>3) ليست بالضرورة من المعلقات.<br>4) من أمثلتها معلقة الحارث بن حِلِّزة.<br><br>المذهبات نوع خاص من القصائد، وقد تكون بعض المعلقات من المذهبات ولكن ليس كل المذهبات معلقات."
+                    },
+                    {
+                        id: 16,
+                        type: "essay",
+                        question: "ما خصائص المعلقات الفنية والأسلوبية؟",
+                        answer: "خصائص المعلقات الفنية والأسلوبية:<br><br>1) <strong>البناء المحكم:</strong> وحدة القصيدة وترابط أجزائها.<br>2) <strong>اللغة الجزلة:</strong> فصاحة الألفاظ وبلاغتها.<br>3) <strong>الصور الشعرية:</strong> التشبيهات والاستعارات البديعية.<br>4) <strong>تنوع الأغراض:</strong> الجمع بين عدة أغراض في قصيدة واحدة.<br>5) <strong>الطول المناسب:</strong> ليست قصيرة جداً ولا طويلة مملة.<br>6) <strong>الانسجام الموسيقي:</strong> تناسق الوزن والقافية.<br>7) <strong>العمق المعنوي:</strong> الأفكار الرفيعة والمشاعر الصادقة.<br>8) <strong>الأصالة:</strong> التعبير عن البيئة العربية الأصيلة.<br>9) <strong>التكامل الفني:</strong> اتحاد الشكل والمضمون.<br>10) <strong>الخلود:</strong> قدرتها على البقاء عبر العصور."
+                    }
+                ]
+            }
+        };
+
+        // حالة المستخدم لكل درس
+        let userState = {};
+        let currentLesson = 'lesson1';
+        
+        // تهيئة الحالة
+        Object.keys(lessonsData).forEach(lessonKey => {
+            userState[lessonKey] = {
+                answers: new Array(lessonsData[lessonKey].questions.length).fill(null),
+                score: 0,
+                answered: 0,
+                correct: 0
+            };
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // العناصر الرئيسية
+            const lessonBtns = document.querySelectorAll('.lesson-btn');
+            const lessonSections = document.querySelectorAll('.lesson-section');
+            const resetAllBtn = document.getElementById('resetAllBtn');
+            const resetLessonBtn = document.getElementById('resetLessonBtn');
+            const printBtn = document.getElementById('printBtn');
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            // عناصر الإحصائيات
+            const progressFill = document.getElementById('progressFill');
+            const progressPercent = document.getElementById('progressPercent');
+            const totalScore = document.getElementById('totalScore');
+            const totalAnswered = document.getElementById('totalAnswered');
+            const totalAccuracy = document.getElementById('totalAccuracy');
+            const currentLessonName = document.getElementById('currentLessonName');
+            const currentLessonProgress = document.getElementById('currentLessonProgress');
+            
+            // تهيئة التطبيق
+            initApp();
+            
+            function initApp() {
+                // عرض أسئلة جميع الدروس
+                renderAllLessons();
+                
+                // إضافة أحداث النقر لأزرار الدروس
+                lessonBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const lessonId = this.getAttribute('data-lesson');
+                        switchLesson(lessonId);
+                    });
+                });
+                
+                // إضافة حدث النقر لزر إعادة الكل
+                resetAllBtn.addEventListener('click', resetAllLessons);
+                
+                // إضافة حدث النقر لزر إعادة الدرس الحالي
+                resetLessonBtn.addEventListener('click', resetCurrentLesson);
+                
+                // إضافة حدث النقر لزر الطباعة
+                printBtn.addEventListener('click', printResults);
+                
+                // استخدام تفويض الأحداث للتعامل مع العناصر الديناميكية
+                setupEventDelegation();
+                
+                // تحديث الإحصائيات
+                updateStats();
+            }
+            
+            function renderAllLessons() {
+                Object.keys(lessonsData).forEach(lessonKey => {
+                    const lesson = lessonsData[lessonKey];
+                    const container = document.getElementById(`${lessonKey}Questions`);
+                    renderQuestions(lesson, container, lessonKey);
+                });
+            }
+            
+            function renderQuestions(lesson, container, lessonKey) {
+                container.innerHTML = '';
+                
+                lesson.questions.forEach((question, index) => {
+                    const questionCard = document.createElement('div');
+                    questionCard.className = `question-card ${question.type === 'essay' ? 'essay' : ''}`;
+                    questionCard.dataset.id = question.id;
+                    questionCard.dataset.lesson = lessonKey;
+                    
+                    let optionsHTML = '';
+                    if (question.type === 'multiple') {
+                        optionsHTML = `
+                            <div class="options-container">
+                                ${question.options.map((option, optIndex) => {
+                                    const optLetter = String.fromCharCode(65 + optIndex);
+                                    const isSelected = userState[lessonKey].answers[index] === optIndex;
+                                    const isCorrect = option.correct;
+                                    let optionClass = 'option';
+                                    if (isSelected) {
+                                        optionClass += ' selected';
+                                        if (isCorrect) optionClass += ' correct';
+                                        else optionClass += ' incorrect';
+                                    }
+                                    
+                                    return `
+                                        <div class="${optionClass}" data-index="${optIndex}">
+                                            <span class="option-label">${optLetter}</span>
+                                            <span class="option-text">${option.text}</span>
+                                            ${isSelected ? 
+                                                `<span class="result-indicator">
+                                                    <i class="fas fa-${isCorrect ? 'check' : 'times'}"></i>
+                                                </span>` 
+                                                : ''
+                                            }
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        `;
+                    }
+                    
+                    const answerButtonHTML = question.type === 'essay' 
+                        ? `<button class="show-answer-btn" data-id="${question.id}" data-lesson="${lessonKey}">
+                            <i class="fas fa-eye"></i> عرض الإجابة
+                           </button>` 
+                        : '';
+                    
+                    const answerHTML = `
+                        <div class="answer-container" id="answer-${lessonKey}-${question.id}">
+                            <div class="answer-title">
+                                <i class="fas fa-${question.type === 'essay' ? 'lightbulb' : 'check-circle'}"></i>
+                                ${question.type === 'essay' ? 'الإجابة النموذجية' : 'الإجابة الصحيحة'}
+                            </div>
+                            <div class="answer-text">${question.answer}</div>
+                        </div>
+                    `;
+                    
+                    questionCard.innerHTML = `
+                        <div class="question-header">
+                            <span class="question-number">${question.id}</span>
+                            <span class="question-type ${question.type}">
+                                ${question.type === 'multiple' ? 'موضوعي' : 'مقالي'}
+                            </span>
+                        </div>
+                        <div class="question-text">${question.question}</div>
+                        ${optionsHTML}
+                        ${answerButtonHTML}
+                        ${answerHTML}
+                    `;
+                    
+                    container.appendChild(questionCard);
+                    
+                    // تحديث عرض الإجابة إذا كانت معروضة من قبل
+                    if (userState[lessonKey].answers[index] === -1) {
+                        const answerContainer = document.getElementById(`answer-${lessonKey}-${question.id}`);
+                        if (answerContainer) {
+                            answerContainer.classList.add('show');
+                            const button = questionCard.querySelector('.show-answer-btn');
+                            if (button) {
+                                button.innerHTML = '<i class="fas fa-eye-slash"></i> إخفاء الإجابة';
+                            }
+                        }
+                    }
+                });
+                
+                // تحديث النتيجة للدرس
+                updateLessonScore(lessonKey);
+            }
+            
+            function setupEventDelegation() {
+                // تفويض الأحداث للخيارات الموضوعية
+                document.addEventListener('click', function(event) {
+                    // التحقق إذا كان العنصر المنقوض عليه هو خيار
+                    if (event.target.closest('.option')) {
+                        const option = event.target.closest('.option');
+                        const questionCard = option.closest('.question-card');
+                        const lessonKey = questionCard.dataset.lesson;
+                        const questionId = parseInt(questionCard.dataset.id);
+                        const lesson = lessonsData[lessonKey];
+                        const questionIndex = lesson.questions.findIndex(q => q.id === questionId);
+                        
+                        // إذا كان السؤال مقالي أو تمت الإجابة عليه مسبقاً، لا نفعل شيئاً
+                        if (!lesson || lesson.questions[questionIndex].type === 'essay' || userState[lessonKey].answers[questionIndex] !== null) return;
+                        
+                        const optionIndex = parseInt(option.dataset.index);
+                        handleOptionClick(lessonKey, questionIndex, optionIndex, questionCard, option);
+                    }
+                    
+                    // التحقق إذا كان العنصر المنقوض عليه هو زر عرض الإجابة
+                    if (event.target.closest('.show-answer-btn')) {
+                        const button = event.target.closest('.show-answer-btn');
+                        const lessonKey = button.dataset.lesson;
+                        const questionId = parseInt(button.dataset.id);
+                        handleShowAnswerClick(lessonKey, questionId, button);
+                    }
+                });
+            }
+            
+            function handleOptionClick(lessonKey, questionIndex, optionIndex, questionCard, clickedOption) {
+                const lesson = lessonsData[lessonKey];
+                const question = lesson.questions[questionIndex];
+                
+                // تحديد الإجابة المختارة
+                userState[lessonKey].answers[questionIndex] = optionIndex;
+                
+                // تحديث واجهة الخيارات
+                const options = questionCard.querySelectorAll('.option');
+                options.forEach(opt => {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                    const existingIndicator = opt.querySelector('.result-indicator');
+                    if (existingIndicator) existingIndicator.remove();
+                });
+                
+                clickedOption.classList.add('selected');
+                
+                // التحقق من الإجابة الصحيحة
+                const isCorrect = question.options[optionIndex].correct;
+                if (isCorrect) {
+                    clickedOption.classList.add('correct');
+                    userState[lessonKey].correct++;
+                    userState[lessonKey].score++;
+                } else {
+                    clickedOption.classList.add('incorrect');
+                    // إظهار الإجابة الصحيحة
+                    const correctIndex = question.options.findIndex(opt => opt.correct);
+                    options[correctIndex].classList.add('correct');
+                    
+                    const correctIndicator = document.createElement('span');
+                    correctIndicator.className = 'result-indicator';
+                    correctIndicator.innerHTML = '<i class="fas fa-check"></i>';
+                    options[correctIndex].appendChild(correctIndicator);
+                }
+                
+                // إضافة مؤشر النتيجة للخيار المختار
+                const indicator = document.createElement('span');
+                indicator.className = 'result-indicator';
+                indicator.innerHTML = `<i class="fas fa-${isCorrect ? 'check' : 'times'}"></i>`;
+                clickedOption.appendChild(indicator);
+                
+                // إظهار الإجابة
+                const answerContainer = questionCard.querySelector('.answer-container');
+                if (answerContainer) {
+                    answerContainer.classList.add('show');
+                }
+                
+                // تحديث الإحصائيات
+                userState[lessonKey].answered++;
+                updateStats();
+                updateLessonScore(lessonKey);
+                
+                // إظهار إشعار
+                showNotification(isCorrect ? 'إجابة صحيحة! +1 نقطة' : 'إجابة خاطئة، راجع الإجابة الصحيحة');
+            }
+            
+            function handleShowAnswerClick(lessonKey, questionId, button) {
+                const answerContainer = document.getElementById(`answer-${lessonKey}-${questionId}`);
+                if (!answerContainer) return;
+                
+                const lesson = lessonsData[lessonKey];
+                const questionIndex = lesson.questions.findIndex(q => q.id === questionId);
+                
+                // إذا كانت هذه أول مرة يعرض فيها الإجابة
+                if (userState[lessonKey].answers[questionIndex] === null) {
+                    userState[lessonKey].answers[questionIndex] = -1; // علامة على أن الإجابة عُرضت
+                    userState[lessonKey].answered++;
+                    updateStats();
+                    updateLessonScore(lessonKey);
+                    showNotification('تم عرض الإجابة النموذجية');
+                }
+                
+                answerContainer.classList.toggle('show');
+                button.innerHTML = answerContainer.classList.contains('show') 
+                    ? '<i class="fas fa-eye-slash"></i> إخفاء الإجابة' 
+                    : '<i class="fas fa-eye"></i> عرض الإجابة';
+            }
+            
+            function switchLesson(lessonId) {
+                currentLesson = lessonId;
+                
+                // تحديث الأزرار النشطة
+                lessonBtns.forEach(btn => btn.classList.remove('active'));
+                document.querySelector(`.lesson-btn[data-lesson="${lessonId}"]`).classList.add('active');
+                
+                // إظهار قسم الدرس المحدد وإخفاء الآخرين
+                lessonSections.forEach(section => section.classList.remove('active'));
+                document.getElementById(lessonId).classList.add('active');
+                
+                // تحديث معلومات الدرس الحالي
+                currentLessonName.textContent = lessonsData[lessonId].name;
+                updateLessonProgress(lessonId);
+            }
+            
+            function updateStats() {
+                let totalQuestions = 0;
+                let totalAnsweredQuestions = 0;
+                let totalCorrectAnswers = 0;
+                let totalPoints = 0;
+                
+                // حساب الإجماليات
+                Object.keys(lessonsData).forEach(lessonKey => {
+                    const lesson = lessonsData[lessonKey];
+                    const state = userState[lessonKey];
+                    
+                    totalQuestions += lesson.questions.length;
+                    totalAnsweredQuestions += state.answered;
+                    totalCorrectAnswers += state.correct;
+                    totalPoints += state.score;
+                });
+                
+                // حساب النسب المئوية
+                const progressPercentage = Math.round((totalAnsweredQuestions / totalQuestions) * 100);
+                const accuracyPercentage = totalAnsweredQuestions > 0 
+                    ? Math.round((totalCorrectAnswers / totalAnsweredQuestions) * 100) 
+                    : 0;
+                
+                // تحديث العناصر
+                progressFill.style.width = `${progressPercentage}%`;
+                progressPercent.textContent = `${progressPercentage}%`;
+                totalScore.textContent = totalPoints;
+                totalAnswered.textContent = totalAnsweredQuestions;
+                totalAccuracy.textContent = `${accuracyPercentage}%`;
+                
+                // تحديث تقدم الدرس الحالي
+                updateLessonProgress(currentLesson);
+            }
+            
+            function updateLessonScore(lessonKey) {
+                const scoreElement = document.getElementById(`${lessonKey}ScoreValue`);
+                if (scoreElement) {
+                    scoreElement.textContent = userState[lessonKey].score;
+                }
+            }
+            
+            function updateLessonProgress(lessonKey) {
+                const lesson = lessonsData[lessonKey];
+                const state = userState[lessonKey];
+                const progressPercentage = Math.round((state.answered / lesson.questions.length) * 100);
+                currentLessonProgress.textContent = `${progressPercentage}%`;
+            }
+            
+            function showNotification(message) {
+                notificationText.textContent = message;
+                notification.style.display = 'flex';
+                
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+            }
+            
+            function resetAllLessons() {
+                if (!confirm('هل تريد إعادة جميع الدروس من البداية؟ سيتم حذف جميع إجاباتك في جميع الدروس.')) {
+                    return;
+                }
+                
+                // إعادة تعيين جميع الدروس
+                Object.keys(lessonsData).forEach(lessonKey => {
+                    userState[lessonKey] = {
+                        answers: new Array(lessonsData[lessonKey].questions.length).fill(null),
+                        score: 0,
+                        answered: 0,
+                        correct: 0
+                    };
+                });
+                
+                // إعادة عرض جميع الدروس
+                renderAllLessons();
+                
+                // تحديث الإحصائيات
+                updateStats();
+                
+                showNotification('تم إعادة جميع الدروس بنجاح!');
+            }
+            
+            function resetCurrentLesson() {
+                if (!confirm(`هل تريد إعادة الدرس الحالي (${lessonsData[currentLesson].name}) من البداية؟`)) {
+                    return;
+                }
+                
+                // إعادة تعيين الدرس الحالي
+                userState[currentLesson] = {
+                    answers: new Array(lessonsData[currentLesson].questions.length).fill(null),
+                    score: 0,
+                    answered: 0,
+                    correct: 0
+                };
+                
+                // إعادة عرض أسئلة الدرس الحالي
+                const container = document.getElementById(`${currentLesson}Questions`);
+                renderQuestions(lessonsData[currentLesson], container, currentLesson);
+                
+                // تحديث الإحصائيات
+                updateStats();
+                
+                showNotification('تم إعادة الدرس الحالي بنجاح!');
+            }
+            
+            function printResults() {
+                let printContent = `
+                    <html>
+                    <head>
+                        <title>نتائج اختبار الوحدة الأولى: العصر الجاهلي</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; padding: 20px; direction: rtl; }
+                            h1 { color: #1a5276; text-align: center; margin-bottom: 30px; }
+                            h2 { color: #3498db; margin-top: 30px; }
+                            .overall-stats { background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0; }
+                            .stat-item { margin: 10px 0; }
+                            .lesson-stats { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+                            .correct { color: green; }
+                            .incorrect { color: red; }
+                            .questions { margin-top: 30px; }
+                            .question { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>نتائج اختبار الوحدة الأولى: العصر الجاهلي</h1>
+                `;
+                
+                // الإحصائيات العامة
+                let totalQuestions = 0;
+                let totalAnsweredQuestions = 0;
+                let totalCorrectAnswers = 0;
+                let totalPoints = 0;
+                
+                Object.keys(lessonsData).forEach(lessonKey => {
+                    const lesson = lessonsData[lessonKey];
+                    const state = userState[lessonKey];
+                    
+                    totalQuestions += lesson.questions.length;
+                    totalAnsweredQuestions += state.answered;
+                    totalCorrectAnswers += state.correct;
+                    totalPoints += state.score;
+                });
+                
+                const accuracyPercentage = totalAnsweredQuestions > 0 
+                    ? Math.round((totalCorrectAnswers / totalAnsweredQuestions) * 100) 
+                    : 0;
+                
+                printContent += `
+                    <div class="overall-stats">
+                        <h2>الإحصائيات العامة</h2>
+                        <div class="stat-item"><strong>إجمالي عدد الأسئلة:</strong> ${totalQuestions}</div>
+                        <div class="stat-item"><strong>الأسئلة المجابة:</strong> ${totalAnsweredQuestions}</div>
+                        <div class="stat-item"><strong>النقاط الإجمالية:</strong> ${totalPoints}/${totalQuestions}</div>
+                        <div class="stat-item"><strong>الدقة الإجمالية:</strong> ${accuracyPercentage}%</div>
+                    </div>
+                `;
+                
+                // نتائج كل درس
+                Object.keys(lessonsData).forEach(lessonKey => {
+                    const lesson = lessonsData[lessonKey];
+                    const state = userState[lessonKey];
+                    const lessonAccuracy = state.answered > 0 
+                        ? Math.round((state.correct / state.answered) * 100) 
+                        : 0;
+                    
+                    printContent += `
+                        <div class="lesson-stats">
+                            <h3>${lesson.name}</h3>
+                            <div class="stat-item"><strong>عدد الأسئلة:</strong> ${lesson.questions.length}</div>
+                            <div class="stat-item"><strong>الأسئلة المجابة:</strong> ${state.answered}</div>
+                            <div class="stat-item"><strong>النقاط:</strong> ${state.score}/${lesson.questions.length}</div>
+                            <div class="stat-item"><strong>الدقة:</strong> ${lessonAccuracy}%</div>
+                        </div>
+                    `;
+                });
+                
+                // تفاصيل الإجابات
+                printContent += `
+                    <div class="questions">
+                        <h2>تفاصيل الإجابات</h2>
+                `;
+                
+                Object.keys(lessonsData).forEach(lessonKey => {
+                    const lesson = lessonsData[lessonKey];
+                    const state = userState[lessonKey];
+                    
+                    printContent += `<h3>${lesson.name}</h3>`;
+                    
+                    lesson.questions.forEach((q, i) => {
+                        let answerStatus = 'لم تتم الإجابة';
+                        if (state.answers[i] !== null) {
+                            if (q.type === 'multiple') {
+                                answerStatus = q.options[state.answers[i]].correct 
+                                    ? '<span class="correct">صحيحة</span>' 
+                                    : '<span class="incorrect">خاطئة</span>';
+                            } else {
+                                answerStatus = 'عُرضت الإجابة';
+                            }
+                        }
+                        
+                        printContent += `
+                            <div class="question">
+                                <p><strong>س ${i+1}:</strong> ${q.question}</p>
+                                <p><strong>الحالة:</strong> ${answerStatus}</p>
+                            </div>
+                        `;
+                    });
+                });
+                
+                printContent += `
+                        </div>
+                        <p style="text-align: center; margin-top: 40px; color: #777;">
+                            تم إنشاء هذا التقرير بواسطة بنك الأسئلة الإلكتروني الكامل - الوحدة الأولى: العصر الجاهلي
+                        </p>
+                    </body>
+                    </html>
+                `;
+                
+                const printWindow = window.open('', '_blank');
+                printWindow.document.write(printContent);
+                printWindow.document.close();
+                printWindow.print();
+            }
+        });
+    </script>
+</body>
+</html>
